@@ -37,14 +37,14 @@ footer{padding:50px 5vw;text-align:center;font-size:13px;color:var(--taupe)}
 .drawer .it{display:flex;gap:12px;margin-top:18px;align-items:center;font-size:14px}.drawer img{width:60px;height:70px;object-fit:cover}
 </style></head><body>
 <header><a class="logo" href="#">Little Booom</a><nav><a href="#trends">Trends</a><a href="#trends" onclick="setCat('alle')">Kategorien</a><a href="#how">So funktioniert's</a></nav><button class="wl" onclick="toggleDrawer()">♡ Merken (<span id="wc">0</span>)</button></header>
-<div class="hero"><div class="txt"><span class="eyebrow">Curated Trends · Little Booom</span><h1>Trends, die bleiben.<br><i>Kuratiert für dich.</i></h1><p style="color:var(--taupe);max-width:440px">Die schönsten Funde aus Skincare, Health, Schmuck &amp; Lifestyle – handverlesen, jede Woche neu.</p><a class="btn" href="#trends" style="align-self:flex-start">Aktuelle Boooms entdecken</a></div><img src="images/hero.jpg" alt="Editorial Flatlay"></div>
+<div class="hero"><div class="txt"><span class="eyebrow">Curated Trends · Little Booom</span><h1>Trends, die bleiben.<br><i>Kuratiert für dich.</i></h1><p style="color:var(--taupe);max-width:440px">Die schönsten Funde aus Skincare, Health, Schmuck &amp; Lifestyle – handverlesen, jede Woche neu.</p><a class="btn" href="#trends" style="align-self:flex-start">Aktuelle Boooms entdecken</a></div><img src="images/hero.jpg?v=2" alt="Editorial Flatlay"></div>
 <section id="trends"><p class="eyebrow" style="text-align:center">This Week's Boooms</p><h2>Was gerade boomt</h2><div class="filters" id="f"></div><div class="grid" id="g"></div></section>
 <section class="steps" id="how"><p class="eyebrow" style="text-align:center">How it works</p><h2>So funktioniert Little Booom</h2><div class="st"><div><b>01</b><h3 class="serif">Trends aufspüren</h3><p class="why">Wir beobachten, was gerade weltweit Fahrt aufnimmt.</p></div><div><b>02</b><h3 class="serif">Handverlesen prüfen</h3><p class="why">Nur was Qualität und Stil hat, schafft es in die Auswahl.</p></div><div><b>03</b><h3 class="serif">Direkt beim Partner shoppen</h3><p class="why">Ein Klick – und du kaufst sicher beim Original-Shop.</p></div></div></section>
 <section class="news"><p class="eyebrow" style="color:var(--taupe)">Weekly Drop Alert</p><h2>Jeden Freitag die neuesten Boooms</h2><form id="nf"><input type="email" required placeholder="Deine E-Mail-Adresse"><button class="btn" style="margin:0">Anmelden</button></form><p id="nok" style="display:none;margin-top:18px">Danke! Dein erster Drop kommt am Freitag. ✦</p></section>
 <footer><div class="logo" style="margin-bottom:10px">Little Booom</div>Affiliate-Hinweis &amp; Demo-Vorschau (Beispielprodukte &amp; Platzhalter-Links) · © 2026 Little Booom</footer>
 <div class="modal" id="m" onclick="if(event.target===this)closeM()"><div class="box" id="mb"></div></div>
 <div class="drawer" id="d"></div>
-<script src="products.js"></script><script>
+<script src="products.js?v=2"></script><script>
 let cat='alle',saved=JSON.parse(localStorage.getItem('lb_saved')||'[]');const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString('de-AT',{style:'currency',currency:'EUR'});
 function setCat(c){cat=c;render()}

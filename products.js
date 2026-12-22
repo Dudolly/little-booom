@@ -2,7 +2,7 @@
 const PRODUCTS=[
  {
   "id": 1,
-  "img": "images/neck1.jpg",
+  "img": "images/neck1.jpg?v=2",
   "cat": "schmuck",
   "name": "Feine Gold-Halskette „Aura“",
   "price": 89,
@@ -17,7 +17,7 @@ const PRODUCTS=[
  },
  {
   "id": 2,
-  "img": "images/neck2.jpg",
+  "img": "images/neck2.jpg?v=2",
   "cat": "schmuck",
   "name": "Gold Layering-Set „Sol“",
   "price": 69,
@@ -32,7 +32,7 @@ const PRODUCTS=[
  },
  {
   "id": 3,
-  "img": "images/neck3.jpg",
+  "img": "images/neck3.jpg?v=2",
   "cat": "schmuck",
   "name": "Goldene Gliederkette „Dune“",
   "price": 59,
@@ -47,7 +47,7 @@ const PRODUCTS=[
  },
  {
   "id": 4,
-  "img": "images/lip.jpg",
+  "img": "images/lip.jpg?v=2",
   "cat": "skincare",
   "name": "Peptid-Glow Creme",
   "price": 24,
@@ -62,7 +62,7 @@ const PRODUCTS=[
  },
  {
   "id": 5,
-  "img": "images/led.jpg",
+  "img": "images/led.jpg?v=2",
   "cat": "skincare",
   "name": "Barrier Repair Lotion",
   "price": 189,
@@ -77,7 +77,7 @@ const PRODUCTS=[
  },
  {
   "id": 6,
-  "img": "images/gua.jpg",
+  "img": "images/gua.jpg?v=2",
   "cat": "skincare",
   "name": "Glow-Gesichtsöl",
   "price": 34,
@@ -92,7 +92,7 @@ const PRODUCTS=[
  },
  {
   "id": 7,
-  "img": "images/matcha.jpg",
+  "img": "images/matcha.jpg?v=2",
   "cat": "health",
   "name": "Ceremonial Matcha Set",
   "price": 49,
@@ -107,7 +107,7 @@ const PRODUCTS=[
  },
  {
   "id": 8,
-  "img": "images/elec.jpg",
+  "img": "images/elec.jpg?v=2",
   "cat": "health",
   "name": "Adaptogen-Tropfen „Calm“",
   "price": 29,
@@ -122,7 +122,7 @@ const PRODUCTS=[
  },
  {
   "id": 9,
-  "img": "images/diff.jpg",
+  "img": "images/diff.jpg?v=2",
   "cat": "lifestyle",
   "name": "Naturseifen-Set „Sand“",
   "price": 65,
