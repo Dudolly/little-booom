@@ -2,6 +2,7 @@
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LITTLE BOOOM – Lieblingsstücke, die bleiben</title>
   <meta name="description" content="Feiner Goldschmuck, Skincare und ausgewählte Extras für jeden Tag.">
@@ -20,6 +21,7 @@
       --line: rgba(35, 31, 28, 0.1);
       --serif: "Cormorant Garamond", "Times New Roman", serif;
       --sans: "Outfit", "Helvetica Neue", sans-serif;
+      --ease: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,6 +53,12 @@
       z-index: 30;
       background: var(--ivory);
       border-bottom: 1px solid var(--line);
+      transition: border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.45s var(--ease);
+    }
+
+    header.is-scrolled {
+      border-bottom-color: rgba(35, 31, 28, 0.16);
+      box-shadow: 0 10px 28px rgba(35, 31, 28, 0.045);
     }
 
     .header-bar {
@@ -83,6 +91,7 @@
       font-size: 13px;
       letter-spacing: 0.04em;
       color: var(--espresso);
+      transition: color 0.35s ease;
     }
 
     .nav-desktop a:hover,
@@ -107,6 +116,7 @@
       place-items: center;
       color: var(--espresso);
       position: relative;
+      transition: color 0.35s ease;
     }
 
     .icon-btn svg {
@@ -147,7 +157,15 @@
       padding: 12px 4.5vw 16px;
     }
 
-    .search-bar.open { display: block; }
+    .search-bar.open {
+      display: block;
+      animation: search-in 0.55s var(--ease);
+    }
+
+    @keyframes search-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: none; }
+    }
 
     .search-bar form {
       display: flex;
@@ -174,7 +192,10 @@
       border-top: 1px solid var(--line);
     }
 
-    .nav-mobile.open { display: flex; }
+    .nav-mobile.open {
+      display: flex;
+      animation: search-in 0.5s var(--ease);
+    }
 
     /* Hero */
     .hero {
@@ -221,6 +242,7 @@
       letter-spacing: 0.01em;
       margin-top: 28px;
       width: fit-content;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease);
     }
 
     .btn:hover { background: #3a332e; }
@@ -238,6 +260,12 @@
       overflow: hidden;
     }
 
+    .hero-shift {
+      position: absolute;
+      inset: -8% 0;
+      will-change: transform;
+    }
+
     .hero-visual img {
       position: absolute;
       inset: 0;
@@ -245,6 +273,45 @@
       height: 100%;
       object-fit: cover;
       object-position: center 28%;
+      transform: scale(1.08);
+    }
+
+    .js .hero h1,
+    .js .hero p,
+    .js .hero .btn {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .js .hero-visual img {
+      opacity: 0;
+    }
+
+    .hero.is-ready h1,
+    .hero.is-ready p,
+    .hero.is-ready .btn {
+      opacity: 1;
+      transform: none;
+      transition: opacity 1.15s var(--ease), transform 1.15s var(--ease);
+    }
+
+    .hero.is-ready h1 { transition-delay: 0.16s; }
+    .hero.is-ready p { transition-delay: 0.32s; }
+    .hero.is-ready .btn { transition-delay: 0.48s; }
+
+    .hero.is-ready .hero-visual img {
+      opacity: 1;
+      transform: scale(1.04);
+      transition: opacity 1.45s var(--ease), transform 1.7s var(--ease);
+    }
+
+    .hero.is-ready .hero-visual img.is-living {
+      animation: hero-drift 24s ease-in-out infinite;
+    }
+
+    @keyframes hero-drift {
+      0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
+      50% { transform: scale(1.075) translate3d(-0.55%, -0.7%, 0); }
     }
 
     /* Collection */
@@ -283,6 +350,7 @@
       color: var(--muted);
       padding-bottom: 2px;
       border-bottom: 1px solid transparent;
+      transition: color 0.35s ease, border-color 0.35s ease;
     }
 
     .filters button.on,
@@ -310,10 +378,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s ease;
+      transform: scale(1.001);
+      transition: transform 1.35s var(--ease);
     }
 
-    .card:hover .ph img { transform: scale(1.035); }
+    .card:hover .ph img,
+    .card:focus-within .ph img { transform: scale(1.055); }
 
     .heart {
       position: absolute;
@@ -444,7 +514,24 @@
       padding: 16px;
     }
 
-    .modal.open { display: flex; }
+    .modal.open {
+      display: flex;
+      animation: modal-in 0.45s var(--ease);
+    }
+
+    .modal.open .box {
+      animation: box-in 0.7s var(--ease);
+    }
+
+    @keyframes modal-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes box-in {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
 
     .box {
       background: var(--ivory);
@@ -525,7 +612,7 @@
       background: var(--ivory);
       z-index: 60;
       transform: translateX(100%);
-      transition: transform 0.35s ease;
+      transition: transform 0.55s var(--ease);
       padding: 28px;
       overflow: auto;
     }
@@ -595,9 +682,17 @@
         min-height: 0;
       }
 
-      .hero-visual img {
+      .hero-shift {
         position: relative;
         inset: auto;
+        height: 100%;
+      }
+
+      .hero-visual img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
       }
 
       .hero h1 { max-width: 12ch; }
@@ -624,6 +719,48 @@
       .wrap { width: min(1240px, calc(100% - 8vw)); }
       .grid { gap: 28px 14px; }
       .card h3 { font-size: 14px; }
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .js .reveal.is-in,
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js .hero h1,
+      .js .hero p,
+      .js .hero .btn,
+      .js .hero-visual img,
+      .js .reveal,
+      .hero-visual img,
+      .hero-shift {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .card:hover .ph img,
+      .card:focus-within .ph img {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -674,13 +811,15 @@
       <a class="btn" href="#kollektion">Jetzt entdecken</a>
     </div>
     <div class="hero-visual">
-      <img src="images/hero.jpg?v=3" alt="Goldschmuck an Händen, warmes Editorial-Licht">
+      <div class="hero-shift">
+        <img src="images/hero.jpg?v=4" alt="Goldschmuck an Händen, warmes Editorial-Licht">
+      </div>
     </div>
   </section>
 
   <section class="collection" id="kollektion">
     <div class="wrap">
-      <div class="collection-head">
+      <div class="collection-head reveal">
         <h2>Die Auswahl</h2>
         <div class="filters" id="f"></div>
       </div>
@@ -690,17 +829,17 @@
 
   <section class="story" id="geschichte">
     <div class="wrap">
-      <h2>Stücke für jeden Tag</h2>
+      <h2 class="reveal">Stücke für jeden Tag</h2>
       <div class="story-grid">
-        <div>
+        <div class="reveal">
           <h3>Feiner Schmuck</h3>
           <p>Goldene Ketten und leise Details, die sich leicht tragen lassen.</p>
         </div>
-        <div>
+        <div class="reveal">
           <h3>Ruhige Pflege</h3>
           <p>Skincare mit klaren Texturen, für Morgen und Abend.</p>
         </div>
-        <div>
+        <div class="reveal">
           <h3>Beim Partner shoppen</h3>
           <p>Ein Klick führt dich zum Original-Shop. Die Merkliste bleibt bei dir.</p>
         </div>
@@ -710,9 +849,9 @@
 
   <section class="news">
     <div class="wrap">
-      <h2>Neue Lieblingsstücke per E-Mail</h2>
-      <p class="lead">Ein ruhiger Hinweis, wenn etwas Schönes dazukommt.</p>
-      <form id="nf">
+      <h2 class="reveal">Neue Lieblingsstücke per E-Mail</h2>
+      <p class="lead reveal">Ein ruhiger Hinweis, wenn etwas Schönes dazukommt.</p>
+      <form id="nf" class="reveal">
         <input type="email" required placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
         <button class="btn" type="submit">Anmelden</button>
       </form>
@@ -720,7 +859,7 @@
     </div>
   </section>
 
-  <footer>
+  <footer class="reveal">
     <div class="logo">LITTLE BOOOM</div>
     Affiliate-Hinweis &amp; Demo-Vorschau (Beispielprodukte &amp; Platzhalter-Links) · © 2026 LITTLE BOOOM
   </footer>
@@ -731,14 +870,17 @@
   <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
   <div class="drawer" id="d" aria-label="Merkliste"></div>
 
-  <script src="products.js?v=3"></script>
+  <script src="products.js?v=4"></script>
   <script>
     let cat = "alle";
     let query = "";
     let saved = JSON.parse(localStorage.getItem("lb_saved") || "[]");
+    let firstGridRender = true;
     const $ = (id) => document.getElementById(id);
     const eur = (n) => n.toLocaleString("de-AT", { style: "currency", currency: "EUR" });
     const heartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2C5 8 6.8 6.4 9 6.4c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.2 0 4 1.6 4 4.4C19 15.6 12 20 12 20z"/></svg>';
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let revealObserver = null;
 
     function matches(p) {
       const inCat = query || cat === "alle" || (cat === "neu" ? p.neu : p.cat === cat);
@@ -785,11 +927,13 @@
       });
 
       const list = PRODUCTS.filter(matches);
+      const showNow = !firstGridRender || reduceMotion.matches;
       $("g").innerHTML = list.length
-        ? list.map((p) => {
+        ? list.map((p, i) => {
             const isSaved = saved.includes(p.id);
+            const delay = showNow ? "0s" : (Math.min(i % 4, 3) * 0.1) + "s";
             return (
-              '<article class="card" onclick="openM(' + p.id + ')">' +
+              '<article class="card reveal' + (showNow ? " is-in" : "") + '" style="transition-delay:' + delay + '" onclick="openM(' + p.id + ')">' +
                 '<div class="ph">' +
                   '<img loading="lazy" src="' + p.img + '" alt="' + p.name + '">' +
                   '<button class="heart' + (isSaved ? " saved" : "") + '" type="button" aria-label="Merken" onclick="event.stopPropagation(); tog(' + p.id + ')">' + heartIcon + "</button>" +
@@ -799,11 +943,13 @@
               "</article>"
             );
           }).join("")
-        : '<p class="empty">Keine Stücke gefunden.</p>';
+        : '<p class="empty reveal is-in">Keine Stücke gefunden.</p>';
 
       $("wc").textContent = saved.length;
       $("wc").dataset.count = String(saved.length);
       drawer();
+      firstGridRender = false;
+      observeReveals();
     }
 
     function tog(id) {
@@ -879,7 +1025,93 @@
       }
     });
 
+    function showVisibleReveals() {
+      document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          el.classList.add("is-in");
+        }
+      });
+    }
+
+    function observeReveals() {
+      if (reduceMotion.matches) {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+        return;
+      }
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+        return;
+      }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+      }
+      document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => revealObserver.observe(el));
+      requestAnimationFrame(showVisibleReveals);
+    }
+
+    function setHeaderState() {
+      document.querySelector("header").classList.toggle("is-scrolled", window.scrollY > 24);
+    }
+
+    function setHeroParallax() {
+      const shift = document.querySelector(".hero-shift");
+      if (!shift) return;
+      if (reduceMotion.matches || window.innerWidth <= 800) {
+        shift.style.transform = "";
+        return;
+      }
+      const y = Math.min(window.scrollY, 560);
+      shift.style.transform = "translate3d(0, " + (y * 0.08) + "px, 0)";
+    }
+
+    function playHero() {
+      const hero = document.querySelector(".hero");
+      const img = document.querySelector(".hero-visual img");
+      if (!hero) return;
+      if (reduceMotion.matches) {
+        hero.classList.add("is-ready");
+        return;
+      }
+      requestAnimationFrame(() => {
+        hero.classList.add("is-ready");
+        window.setTimeout(() => {
+          if (img && !reduceMotion.matches) img.classList.add("is-living");
+        }, 1700);
+      });
+    }
+
+    function onScrollMotion() {
+      setHeaderState();
+      setHeroParallax();
+    }
+
+    document.querySelectorAll(".story-grid .reveal").forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.12) + "s";
+    });
+
+    window.addEventListener("scroll", onScrollMotion, { passive: true });
+    window.addEventListener("resize", setHeroParallax);
+    reduceMotion.addEventListener("change", () => {
+      playHero();
+      observeReveals();
+      setHeroParallax();
+    });
+
     render();
+    playHero();
+    observeReveals();
+    onScrollMotion();
+    window.setTimeout(() => {
+      document.querySelector(".hero")?.classList.add("is-ready");
+      showVisibleReveals();
+    }, 1400);
   </script>
 </body>
 </html>
